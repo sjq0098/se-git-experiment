@@ -1,4 +1,4 @@
-"""应用测试 - C4 分支：增加更多测试"""
+"""应用测试 - 合并版本：综合所有测试"""
 import unittest
 from src.app import App
 
@@ -15,9 +15,20 @@ class TestApp(unittest.TestCase):
         app = App("MyApp")
         self.assertEqual(app.name, "MyApp")
 
-    def test_default_routes(self):
-        app = App("Test")
-        self.assertIsInstance(app.routes, dict)
+    def test_route_decorator(self):
+        app = App("TestApp")
+        @app.route("/api")
+        def api():
+            return "API"
+        self.assertEqual(len(app.routes), 1)
+
+    def test_multiple_routes(self):
+        app = App("TestApp")
+        @app.route("/a")
+        def a(): return "A"
+        @app.route("/b")
+        def b(): return "B"
+        self.assertEqual(len(app.routes), 2)
 
 if __name__ == "__main__":
     unittest.main()
